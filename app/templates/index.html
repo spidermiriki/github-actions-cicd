@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEH CI/CD App</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+           font-family: "Segoe UI", system-ui, sans-serif; color: #0f172a;
+           background: linear-gradient(135deg, #1e3a8a, #312e81); }
+    .card { background: #fff; border-radius: 16px; padding: 32px 40px; width: min(520px, 90vw);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    p.sub { margin: 0 0 24px; color: #64748b; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 9px 0; border-bottom: 1px solid #e2e8f0; }
+    td:first-child { color: #64748b; width: 40%; }
+    code { background: #eef2ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; }
+    .badge { display: inline-block; background: #dcfce7; color: #166534; font-weight: 600;
+             font-size: 12px; padding: 3px 10px; border-radius: 99px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">● en ligne</span>
+    <h1>HEH CI/CD App</h1>
+    <p class="sub">Image construite et publiée sur Docker Hub par GitHub Actions.</p>
+    <table>
+      <tr><td>Version</td><td><code>{{ info.version }}</code></td></tr>
+      <tr><td>Commit</td><td><code>{{ info.commit[:7] }}</code></td></tr>
+      <tr><td>Date du build</td><td>{{ info.build_date }}</td></tr>
+      <tr><td>Conteneur</td><td><code>{{ info.hostname }}</code></td></tr>
+      <tr><td>Adresse IP</td><td>{{ info.ip }}</td></tr>
+      <tr><td>Python</td><td>{{ info.python }}</td></tr>
+      <tr><td>En ligne depuis</td><td>{{ info.uptime_seconds }} s</td></tr>
+    </table>
+  </div>
+</body>
+</html>
