@@ -1,5 +1,7 @@
 # Mini-projet 3 : pipeline CI/CD avec GitHub Actions
 
+[![CI/CD - build & push Docker Hub](https://github.com/spidermiriki/github-actions-cicd/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/spidermiriki/github-actions-cicd/actions/workflows/docker-publish.yml)
+
 HEH · Bac 3 · Q1 · Programmation réseau
 
 À chaque `git push`, un workflow GitHub Actions :
@@ -66,6 +68,20 @@ L'application affiche le **commit** et le **numéro de run** qui ont produit l'i
 | Tags | `docker/metadata-action` | Calcule les tags et les labels OCI |
 | Build & push | `docker/build-push-action` | Construit l'image, injecte commit/version/date, la pousse sur Docker Hub |
 | Vérification | script shell | `docker pull` de l'image publiée, `docker run`, `curl /health` |
+
+### Résultat d'un run
+
+![Run GitHub Actions réussi](docs/screenshots/actions-run.png)
+
+Les deux jobs s'enchaînent : `Build & push de l'image` ne démarre que si `Tests unitaires` a réussi. La dernière étape retélécharge l'image publiée et l'interroge :
+
+```text
+Status: Downloaded newer image for ***/heh-cicd-app:sha-a8d4b13
+{"status":"ok"}
+{"app":"heh-cicd-app","build_date":"2026-12-24T15:24:07.221Z","commit":"a8d4b13f0bb2af0521b98e4ecea3392811ceadb5","hostname":"1f8d96c1b744","ip":"172.17.0.3","python":"3.13.18","uptime_seconds":0,"version":"2"}
+```
+
+Le nom d'utilisateur Docker Hub apparaît en `***` : GitHub masque la valeur des secrets dans les logs.
 
 ### Tags publiés
 
